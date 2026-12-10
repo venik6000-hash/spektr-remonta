@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script>document.documentElement.classList.add('js'); if (new URLSearchParams(location.search).has('clean')) document.documentElement.classList.add('clean');</script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script>document.documentElement.classList.add('js'); var q = new URLSearchParams(location.search); if (q.has('clean')) document.documentElement.classList.add('clean'); if (/^(navy|green|brass)$/.test(q.get('theme') || '')) document.documentElement.dataset.theme = q.get('theme');</script>
 
   <script type="application/ld+json">
   {
@@ -66,11 +66,11 @@
   <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 4 2.400 5 5.600.700-4.100 3.800 1.100 5.500-5-2.800-5 2.800 1.100-5.500L4 9.700l5.600-.700z"/></symbol>
   <symbol id="i-quote" viewBox="0 0 72 56"><path d="M0 56V32C0 12 10 2 30 0v12c-9 2-13 7-13 16h13v28zm42 0V32C42 12 52 2 72 0v12c-9 2-13 7-13 16h13v28z"/></symbol>
   <symbol id="logo-mark" viewBox="0 0 46 38">
-    <rect x="1" y="17" width="5.500" height="20" fill="#9a9a9a"/>
-    <rect x="9" y="10" width="5.500" height="27" fill="#9a9a9a"/>
-    <rect x="17" y="3" width="5.500" height="34" fill="#9a9a9a"/>
-    <path d="M18 23 32 10l13 11" fill="none" stroke="#e8651a" stroke-width="4" stroke-linecap="square"/>
-    <rect x="29.500" y="18.500" width="5.500" height="5.500" fill="#e8651a"/>
+    <rect x="1" y="17" width="5.500" height="20" style="fill:var(--logo-bars)"/>
+    <rect x="9" y="10" width="5.500" height="27" style="fill:var(--logo-bars)"/>
+    <rect x="17" y="3" width="5.500" height="34" style="fill:var(--logo-bars)"/>
+    <path d="M18 23 32 10l13 11" fill="none" style="stroke:var(--accent)" stroke-width="4" stroke-linecap="square"/>
+    <rect x="29.500" y="18.500" width="5.500" height="5.500" style="fill:var(--accent)"/>
   </symbol>
 </svg>
 
@@ -634,6 +634,6 @@
   <a class="bar__ic bar__ic--tg" href="https://t.me/+79534459252" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg class="icon icon--fill"><use href="#i-tg"/></svg></a>
 </div>
 
-<script src="script.js?v=2" defer></script>
+<script src="script.js?v=3" defer></script>
 </body>
 </html>

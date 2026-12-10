@@ -9,6 +9,12 @@
   --accent: #e8651a;        /* фирменный оранжевый из логотипа клиента */
   --accent-dark: #c9520e;
   --accent-soft: #fdeee3;
+  --on-accent: #ffffff;                       /* текст на акцентной плашке */
+  --accent-bright: var(--accent);             /* акцент на тёмных блоках */
+  --accent-bright-dark: var(--accent-dark);
+  --on-accent-bright: #ffffff;
+  --soft: #3c3639;                            /* основной текст абзацев */
+  --logo-bars: #9a9a9a;
   --radius: 14px;
   --pad: 16px;
   --display: "Sofia Sans Extra Condensed", "Oswald", "Arial Narrow", sans-serif;
@@ -92,7 +98,7 @@ button { cursor: pointer; }
   height: 26px;
   border-radius: 50%;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 .tag__ic .icon { width: 14px; height: 14px; stroke-width: 2; }
 .tag--dark { background: transparent; border-color: rgba(255, 255, 255, 0.35); color: #fff; }
@@ -117,10 +123,10 @@ button { cursor: pointer; }
   transition: background 0.2s, color 0.2s, transform 0.2s;
 }
 .btn .icon { transition: transform 0.2s; }
-.btn:hover { background: var(--accent); }
+.btn:hover { background: var(--accent); color: var(--on-accent); }
 .btn:hover .icon--arrow { transform: translateX(4px); }
 .btn:active { transform: scale(0.98); }
-.btn--accent { background: var(--accent); }
+.btn--accent { background: var(--accent); color: var(--on-accent); }
 .btn--accent:hover { background: var(--accent-dark); }
 .btn--light { background: var(--sand); color: var(--ink); border: 1px solid var(--line); }
 .btn--light:hover { background: var(--ink); color: #fff; }
@@ -144,6 +150,80 @@ button { cursor: pointer; }
 .msg .icon { width: 22px; height: 22px; }
 .msg--wa .icon { color: #25a244; }
 .msg--tg .icon { color: #2a9fd9; }
+
+/* ——— Тёмные блоки: акцент светлее, чтобы не проваливался на тёмном фоне ——— */
+.marquee, .split__body, .review-box__body, .footer, .menu {
+  --accent: var(--accent-bright);
+  --accent-dark: var(--accent-bright-dark);
+  --on-accent: var(--on-accent-bright);
+}
+
+/* ——— Цветовые варианты. Включаются адресом: ?theme=navy | green | brass ——— */
+html[data-theme="navy"] {            /* «Море»: тёмно-синий и кобальт */
+  --ink: #0b1730;
+  --sand: #f2f5fb;
+  --line: #dbe2ee;
+  --muted: #5e6a80;
+  --soft: #2e3a52;
+  --accent: #1f4fd8;
+  --accent-dark: #173fb3;
+  --accent-soft: #e6edfd;
+  --accent-bright: #86adff;
+  --accent-bright-dark: #a9c4ff;
+  --on-accent-bright: #0b1730;
+  --logo-bars: #8e9ab0;
+}
+html[data-theme="green"] {           /* «Субтропики»: изумруд и тёплый беж */
+  --ink: #0d1f1a;
+  --sand: #f5f4ee;
+  --line: #e0dfd6;
+  --muted: #66706b;
+  --soft: #33403b;
+  --accent: #0e7c5b;
+  --accent-dark: #0a6349;
+  --accent-soft: #e2f2eb;
+  --accent-bright: #62d6a9;
+  --accent-bright-dark: #8ae4c1;
+  --on-accent-bright: #0d1f1a;
+  --logo-bars: #93a09a;
+}
+html[data-theme="green"] .bar__ic { background: var(--ink); }
+/* в холодных палитрах оранжевая ручка шпателя на фото спорит с акцентом — уводим кадр в ч/б */
+html[data-theme="navy"] .split__media img, html[data-theme="green"] .split__media img { filter: grayscale(1) contrast(1.06); }  /* иначе зелёный WhatsApp спорит с изумрудом */
+html[data-theme="brass"] {           /* «Графит и латунь»: в цветах вывески клиента */
+  --ink: #15120f;
+  --sand: #f7f5f0;
+  --line: #e4e0d6;
+  --muted: #6b6660;
+  --soft: #3a3530;
+  --accent: #96692a;
+  --accent-dark: #7c5620;
+  --accent-soft: #f4ecdd;
+  --accent-bright: #d9b26a;
+  --accent-bright-dark: #e6c688;
+  --on-accent-bright: #15120f;
+  --logo-bars: #a39c92;
+}
+
+/* переключатель вариантов — только для показа, виден при ?theme= в адресе */
+.themes {
+  position: fixed;
+  right: 6px;
+  top: 88px;
+  z-index: 45;
+  display: grid;
+  gap: 8px;
+  padding: 7px;
+  border: 1px solid #e0e0e0;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.45);
+}
+@media (min-width: 1024px) {
+  .themes { right: auto; left: 10px; top: 50%; transform: translateY(-50%); }
+}
+.themes button { width: 24px; height: 24px; padding: 0; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px #cfcfcf; }
+.themes button[aria-pressed="true"] { box-shadow: 0 0 0 2px #111; }
 
 /* ——— Шапка ——— */
 .header {
@@ -188,7 +268,7 @@ button { cursor: pointer; }
   height: 46px;
   border-radius: 50%;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 .burger {
   display: grid;
@@ -258,7 +338,7 @@ button { cursor: pointer; }
 .hero__inner { position: relative; }
 .hero__title { margin-top: 20px; font-size: clamp(50px, 17.5vw, 150px); }
 .hero__title .br-desk { display: none; }
-.hero__lead { max-width: 560px; margin: 18px auto 0; color: #3c3639; font-size: 16px; }
+.hero__lead { max-width: 560px; margin: 18px auto 0; color: var(--soft); font-size: 16px; }
 .hero__lead b { font-weight: 600; color: var(--ink); white-space: nowrap; }
 .hero__cta { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 24px; }
 .phone-link { display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; white-space: nowrap; }
@@ -304,7 +384,7 @@ button { cursor: pointer; }
   padding: 12px 16px;
   border-radius: 12px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-size: 13px;
   line-height: 1.3;
 }
@@ -324,7 +404,7 @@ button { cursor: pointer; }
 .why__card + .why__card { border-top: 1px solid var(--line); }
 .why__card .icon { width: 40px; height: 40px; stroke-width: 1.3; }
 .why__card h3 { margin: 14px 0 8px; font-family: var(--display); font-weight: 800; font-size: 30px; line-height: 1; text-transform: uppercase; color: var(--accent); }
-.why__card p { font-size: 15px; color: #3c3639; }
+.why__card p { font-size: 15px; color: var(--soft); }
 
 /* ——— Услуги ——— */
 .services { padding-top: 0; }
@@ -363,7 +443,7 @@ button { cursor: pointer; }
 .step { position: relative; padding: 18px 18px 20px 72px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); counter-increment: step; }
 .step::before { content: "0" counter(step); position: absolute; left: 18px; top: 16px; font-family: var(--display); font-weight: 800; font-size: 44px; line-height: 1; color: var(--accent); }
 .step h3 { margin: 4px 0 6px; font-family: var(--display); font-weight: 800; font-size: 28px; line-height: 1; text-transform: uppercase; }
-.step p { font-size: 15px; color: #3c3639; }
+.step p { font-size: 15px; color: var(--soft); }
 .step__time { display: inline-block; margin-top: 12px; padding: 3px 10px; border-radius: 99px; background: var(--sand); font-size: 12px; font-weight: 500; color: var(--muted); }
 
 /* ——— Наши работы ——— */
@@ -388,7 +468,7 @@ button { cursor: pointer; }
 .plan--top { background: var(--sand); }
 .plan__name { font-size: 20px; font-weight: 600; }
 .plan__desc { margin-top: 4px; font-size: 14px; color: var(--muted); min-height: 42px; }
-.plan__badge { position: absolute; right: 16px; top: 22px; padding: 4px 12px; border-radius: 99px; background: var(--accent); color: #fff; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.plan__badge { position: absolute; right: 16px; top: 22px; padding: 4px 12px; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
 .plan__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; margin: 18px 0; }
 .plan__price small { font-size: 14px; color: var(--muted); }
 .plan__price b { font-family: var(--display); font-weight: 800; font-size: 60px; line-height: 0.9; white-space: nowrap; }
@@ -408,12 +488,12 @@ button { cursor: pointer; }
 @keyframes fade { from { opacity: 0; transform: translateY(8px); } }
 .review blockquote { font-size: 18px; line-height: 1.45; font-weight: 500; }
 .review__author { margin-top: 22px; display: flex; align-items: center; gap: 12px; }
-.review__ava { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 50%; background: var(--accent); font-family: var(--display); font-weight: 800; font-size: 22px; }
+.review__ava { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-family: var(--display); font-weight: 800; font-size: 22px; }
 .review__name { font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; font-size: 14px; }
 .review__meta { font-size: 13px; color: rgba(255, 255, 255, 0.6); }
 .review-nav { margin-top: auto; padding-top: 28px; display: flex; align-items: center; gap: 10px; }
 .review-nav button { display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 50%; background: none; color: #fff; transition: background 0.2s, border-color 0.2s; }
-.review-nav button:hover { background: var(--accent); border-color: var(--accent); }
+.review-nav button:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .review-nav button:first-child .icon { transform: rotate(180deg); }
 .review-nav__count { margin-left: auto; font-family: var(--display); font-weight: 700; font-size: 24px; color: rgba(255, 255, 255, 0.6); }
 .review-nav__count b { color: #fff; }
@@ -422,7 +502,7 @@ button { cursor: pointer; }
 .contact { position: relative; background: var(--sand); overflow: hidden; }
 .contact__bg { position: absolute; right: 0; bottom: 0; width: 100%; height: 46%; object-fit: cover; opacity: 0.5; -webkit-mask-image: linear-gradient(to top, #000 10%, transparent); mask-image: linear-gradient(to top, #000 10%, transparent); pointer-events: none; }
 .contact__grid { position: relative; display: grid; gap: 28px; }
-.contact__lead { margin-top: 14px; color: #3c3639; max-width: 460px; }
+.contact__lead { margin-top: 14px; color: var(--soft); max-width: 460px; }
 .contact__list { margin-top: 24px; display: grid; gap: 16px; }
 .contact__list li { display: flex; gap: 14px; }
 .contact__list .stats__ic { background: #fff; border: 1px solid var(--line); }
