@@ -23,43 +23,6 @@
     if (e.key === 'Escape') setMenu(false);
   });
 
-  /* ——— Переключатель цветовых вариантов (только для показа заказчику) ———
-     Появляется, если в адресе есть ?theme=. После выбора палитры блок можно удалить. */
-  var query = new URLSearchParams(location.search);
-  if (query.has('theme')) {
-    var THEMES = [
-      { id: 'navy', name: 'Море: синий', color: '#1f4fd8' },
-      { id: 'green', name: 'Субтропики: изумрудный', color: '#0e7c5b' },
-      { id: 'brass', name: 'Графит и латунь', color: '#96692a' },
-      { id: 'orange', name: 'Текущий оранжевый', color: '#e8651a' }
-    ];
-    var picker = document.createElement('div');
-    picker.className = 'themes';
-    picker.setAttribute('role', 'group');
-    picker.setAttribute('aria-label', 'Цветовой вариант');
-    var applyTheme = function (id) {
-      if (id === 'orange') delete document.documentElement.dataset.theme;
-      else document.documentElement.dataset.theme = id;
-      picker.querySelectorAll('button').forEach(function (btn) {
-        btn.setAttribute('aria-pressed', String(btn.dataset.theme === id));
-      });
-      query.set('theme', id);
-      history.replaceState(null, '', location.pathname + '?' + query.toString().replace(/=(&|$)/g, '$1') + location.hash);
-    };
-    THEMES.forEach(function (theme) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.dataset.theme = theme.id;
-      btn.title = theme.name;
-      btn.setAttribute('aria-label', theme.name);
-      btn.style.background = theme.color;
-      btn.addEventListener('click', function () { applyTheme(theme.id); });
-      picker.appendChild(btn);
-    });
-    document.body.appendChild(picker);
-    applyTheme(document.documentElement.dataset.theme || 'orange');
-  }
-
   /* ——— Бегущая строка ———
      Двигаем ленту из скрипта, а не CSS-анимацией: мобильный Safari не дорисовывал
      текст за пределами первого экрана, и строка обрывалась на полуслове. */

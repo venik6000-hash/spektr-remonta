@@ -1,20 +1,21 @@
 /* Спектр Ремонта — стили. Mobile first. */
 
 :root {
-  --ink: #0c0407;
+  /* Палитра «Графит и латунь» — в цветах вывески клиента */
+  --ink: #15120f;
   --paper: #ffffff;
-  --sand: #f8f7f4;
-  --line: #e0e0e0;
-  --muted: #686868;
-  --accent: #e8651a;        /* фирменный оранжевый из логотипа клиента */
-  --accent-dark: #c9520e;
-  --accent-soft: #fdeee3;
+  --sand: #f7f5f0;
+  --line: #e4e0d6;
+  --muted: #6b6660;
+  --accent: #96692a;                          /* бронза: акцент на светлом фоне */
+  --accent-dark: #7c5620;
+  --accent-soft: #f4ecdd;
   --on-accent: #ffffff;                       /* текст на акцентной плашке */
-  --accent-bright: var(--accent);             /* акцент на тёмных блоках */
-  --accent-bright-dark: var(--accent-dark);
-  --on-accent-bright: #ffffff;
-  --soft: #3c3639;                            /* основной текст абзацев */
-  --logo-bars: #9a9a9a;
+  --accent-bright: #d9b26a;                   /* латунь: акцент на тёмных блоках */
+  --accent-bright-dark: #e6c688;
+  --on-accent-bright: #15120f;
+  --soft: #3a3530;                            /* основной текст абзацев */
+  --logo-bars: #a39c92;
   --radius: 14px;
   --pad: 16px;
   --display: "Sofia Sans Extra Condensed", "Oswald", "Arial Narrow", sans-serif;
@@ -157,73 +158,6 @@ button { cursor: pointer; }
   --accent-dark: var(--accent-bright-dark);
   --on-accent: var(--on-accent-bright);
 }
-
-/* ——— Цветовые варианты. Включаются адресом: ?theme=navy | green | brass ——— */
-html[data-theme="navy"] {            /* «Море»: тёмно-синий и кобальт */
-  --ink: #0b1730;
-  --sand: #f2f5fb;
-  --line: #dbe2ee;
-  --muted: #5e6a80;
-  --soft: #2e3a52;
-  --accent: #1f4fd8;
-  --accent-dark: #173fb3;
-  --accent-soft: #e6edfd;
-  --accent-bright: #86adff;
-  --accent-bright-dark: #a9c4ff;
-  --on-accent-bright: #0b1730;
-  --logo-bars: #8e9ab0;
-}
-html[data-theme="green"] {           /* «Субтропики»: изумруд и тёплый беж */
-  --ink: #0d1f1a;
-  --sand: #f5f4ee;
-  --line: #e0dfd6;
-  --muted: #66706b;
-  --soft: #33403b;
-  --accent: #0e7c5b;
-  --accent-dark: #0a6349;
-  --accent-soft: #e2f2eb;
-  --accent-bright: #62d6a9;
-  --accent-bright-dark: #8ae4c1;
-  --on-accent-bright: #0d1f1a;
-  --logo-bars: #93a09a;
-}
-html[data-theme="green"] .bar__ic { background: var(--ink); }
-/* в холодных палитрах оранжевая ручка шпателя на фото спорит с акцентом — уводим кадр в ч/б */
-html[data-theme="navy"] .split__media img, html[data-theme="green"] .split__media img { filter: grayscale(1) contrast(1.06); }  /* иначе зелёный WhatsApp спорит с изумрудом */
-html[data-theme="brass"] {           /* «Графит и латунь»: в цветах вывески клиента */
-  --ink: #15120f;
-  --sand: #f7f5f0;
-  --line: #e4e0d6;
-  --muted: #6b6660;
-  --soft: #3a3530;
-  --accent: #96692a;
-  --accent-dark: #7c5620;
-  --accent-soft: #f4ecdd;
-  --accent-bright: #d9b26a;
-  --accent-bright-dark: #e6c688;
-  --on-accent-bright: #15120f;
-  --logo-bars: #a39c92;
-}
-
-/* переключатель вариантов — только для показа, виден при ?theme= в адресе */
-.themes {
-  position: fixed;
-  right: 6px;
-  top: 88px;
-  z-index: 45;
-  display: grid;
-  gap: 8px;
-  padding: 7px;
-  border: 1px solid #e0e0e0;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.45);
-}
-@media (min-width: 1024px) {
-  .themes { right: auto; left: 10px; top: 50%; transform: translateY(-50%); }
-}
-.themes button { width: 24px; height: 24px; padding: 0; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px #cfcfcf; }
-.themes button[aria-pressed="true"] { box-shadow: 0 0 0 2px #111; }
 
 /* ——— Шапка ——— */
 .header {
@@ -527,7 +461,7 @@ html[data-theme="brass"] {           /* «Графит и латунь»: в ц�
   transition: border-color 0.2s, background 0.2s;
   appearance: none;
 }
-.field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230c0407' stroke-width='1.8'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; }
+.field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2315120f' stroke-width='1.8'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; }
 .field textarea { min-height: 84px; resize: vertical; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--ink); background: #fff; }
 .field.is-error input { border-color: #d92d20; background: #fff5f4; }
