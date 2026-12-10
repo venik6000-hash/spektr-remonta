@@ -23,6 +23,54 @@
     if (e.key === 'Escape') setMenu(false);
   });
 
+  /* ——— Бегущая строка ———
+     Двигаем ленту из скрипта, а не CSS-анимацией: мобильный Safari не дорисовывал
+     текст за пределами первого экрана, и строка обрывалась на полуслове. */
+  var track = document.querySelector('.marquee__track');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (track && !reduceMotion && window.requestAnimationFrame) {
+    var LOOP_SECONDS = 38;      // за сколько секунд проезжает один список
+    var listWidth = 0;
+    var offset = 0;
+    var lastTime = 0;
+    var running = true;
+
+    var measure = function () {
+      listWidth = track.firstElementChild.offsetWidth;
+      // копий списка должно хватать на любой экран: одна уезжает, остальные закрывают ширину
+      while (listWidth && track.scrollWidth < window.innerWidth + listWidth * 2) {
+        track.appendChild(track.firstElementChild.cloneNode(true));
+      }
+    };
+    var step = function (time) {
+      if (running && listWidth) {
+        if (lastTime) {
+          // после сворачивания вкладки кадр приходит с большой паузой — не даём ленте прыгнуть
+          var elapsed = Math.min(time - lastTime, 64);
+          offset += elapsed * listWidth / (LOOP_SECONDS * 1000);
+          if (offset >= listWidth) offset -= listWidth;
+          track.style.transform = 'translate3d(' + (-offset).toFixed(2) + 'px,0,0)';
+        }
+        lastTime = time;
+      } else {
+        lastTime = 0;
+      }
+      requestAnimationFrame(step);
+    };
+
+    track.classList.add('is-js');
+    measure();
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        running = entries[0].isIntersecting;
+      }).observe(track.parentNode);
+    }
+    requestAnimationFrame(step);
+  }
+
   /* ——— Появление блоков при прокрутке ——— */
   var revealed = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {

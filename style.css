@@ -286,8 +286,10 @@ button { cursor: pointer; }
 /* ——— Бегущая строка ——— */
 .marquee { overflow: hidden; background: var(--ink); color: #fff; padding: 18px 0; }
 .marquee__track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
-.marquee__track ul { display: flex; align-items: center; }
-.marquee__track li { display: flex; align-items: center; gap: 28px; padding-right: 28px; font-family: var(--display); font-weight: 700; font-size: 26px; text-transform: uppercase; white-space: nowrap; }
+/* лентой управляет script.js: анимация через CSS на iOS обрезала текст за пределами первого экрана */
+.marquee__track.is-js { animation: none; will-change: transform; }
+.marquee__track ul { display: flex; flex: none; align-items: center; }
+.marquee__track li { display: flex; flex: none; align-items: center; gap: 28px; padding-right: 28px; font-family: var(--display); font-weight: 700; font-size: 26px; text-transform: uppercase; white-space: nowrap; }
 .marquee__track li::after { content: ""; width: 9px; height: 9px; background: var(--accent); transform: rotate(45deg); }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
